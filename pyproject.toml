@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hachure-ai"
+version = "0.1.0"
+description = "Hachure AI models for tabular classification and regression"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "Hachure AI"}]
+requires-python = ">=3.11"
+dependencies = [
+    "hachure-lattice>=1.0.1,<2",
+]
+
+[project.urls]
+Homepage = "https://hachure.ai/"
+Repository = "https://github.com/hachure-ai/hachure-ai"
+Documentation = "https://hachure-lattice.readthedocs.io/"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hachure_ai"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/hachure_ai", "README.md", "LICENSE", "tests"]
