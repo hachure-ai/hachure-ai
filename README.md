@@ -1,7 +1,8 @@
 # Hachure AI
 
-Install [Lattice](https://github.com/hachure-ai/Lattice) for tabular classification
-and regression with Python 3.11 or later.
+Install [Lattice](https://github.com/hachure-ai/Lattice) and
+[Lattice-MT](https://github.com/hachure-ai/Lattice-MT) together.
+Use Python 3.11 or later with PyTorch 2.9 or later.
 
 ```sh
 pip install hachure-ai
@@ -10,15 +11,32 @@ pip install hachure-ai
 ## Quick start
 
 ```python
-from hachure_ai import LatticeClassifier, LatticeRegressor
+from hachure_ai import LatticeClassifier, LatticeRegressor, LatticeMT
 
 classifier = LatticeClassifier()
 regressor = LatticeRegressor()
+multi = LatticeMT(target_types=["classification", "regression"], group_size=2)
 ```
 
-Call `fit(X_train, y_train)` and then `predict(X_test)` on either estimator.
-Weights download from Hugging Face on first use.
+For a single target, call `fit(X_train, y_train)` followed by `predict(X_test)`
+on the classifier or regressor. For two targets, pass a two-column target
+matrix to `multi.fit(X_train, Y_train)` in the order given by `target_types`,
+then call `multi.predict_multi_target(X_test)`.
 
-The original `from lattice import LatticeClassifier, LatticeRegressor` import
-continues to work. See the [Lattice documentation](https://hachure-lattice.readthedocs.io/)
-for examples and hardware requirements.
+## Individual packages
+
+| Task | Installation | Import |
+| --- | --- | --- |
+| Single target | `pip install hachure-lattice` | `from lattice import LatticeClassifier, LatticeRegressor` |
+| Multiple targets | `pip install hachure-lattice-mt` | `from lattice_mt import LatticeMT` |
+
+These imports work with the combined installation as well. If you previously
+installed `lattice-mt` from source, uninstall that distribution before installing
+`hachure-lattice-mt` or `hachure-ai`. They would otherwise share the same
+`lattice_mt` module files.
+
+See the [Lattice documentation](https://hachure-lattice.readthedocs.io/) and
+[Lattice-MT examples](https://github.com/hachure-ai/Lattice-MT#examples).
+Weights download separately from Hugging Face on first use. Check each model
+card for its license terms, including the noncommercial restriction for
+[Lattice-MT weights](https://huggingface.co/hachure-ai/Lattice-MT).
