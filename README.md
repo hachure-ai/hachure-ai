@@ -1,5 +1,7 @@
 # Hachure AI
 
+<a href="https://colab.research.google.com/github/hachure-ai/hachure-ai/blob/main/examples/quickstart.ipynb"><img src="https://img.shields.io/badge/Try_in_Colab-374151?logo=googlecolab&amp;logoColor=F9AB00" alt="Try in Colab"></a>
+
 Install [Lattice](https://github.com/hachure-ai/Lattice) and
 [Lattice-MT](https://github.com/hachure-ai/Lattice-MT) together.
 Use Python 3.11 or later with PyTorch 2.9 or later.
@@ -9,6 +11,9 @@ pip install hachure-ai
 ```
 
 ## Quick start
+
+Try the [interactive notebook](examples/quickstart.ipynb) to compare separate and joint
+predictions on handwritten digits with four hidden pixels.
 
 ```python
 from hachure_ai import LatticeClassifier, LatticeRegressor, LatticeMT
