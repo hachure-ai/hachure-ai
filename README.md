@@ -42,6 +42,18 @@ installed `lattice-mt` from source, uninstall that distribution before installin
 
 See the [Lattice documentation](https://hachure-lattice.readthedocs.io/) and
 [Lattice-MT examples](https://github.com/hachure-ai/Lattice-MT#examples).
-Weights download separately from Hugging Face on first use. Check each model
-card for its license terms, including the noncommercial restriction for
-[Lattice-MT weights](https://huggingface.co/hachure-ai/Lattice-MT).
+
+## Checkpoints
+
+The first `fit` downloads weights from Hugging Face by default. To use
+[ModelScope](https://modelscope.cn/models/hachure-ai/Lattice), download the file for your task and
+pass its local path as `model_path` when creating the estimator.
+
+| Model | Hugging Face | ModelScope | Files |
+| --- | --- | --- | --- |
+| Lattice | [Lattice](https://huggingface.co/hachure-ai/Lattice) | [v1-small](https://modelscope.cn/models/hachure-ai/Lattice/tree/master/v1-small) | `cls.ckpt` for classification, `reg.ckpt` for regression |
+| Lattice-tiny | [Lattice-tiny](https://huggingface.co/hachure-ai/Lattice-tiny) | [v1-tiny](https://modelscope.cn/models/hachure-ai/Lattice/tree/master/v1-tiny) | `cls.ckpt` for classification, `reg.ckpt` for regression |
+| Lattice-MT | [Lattice-MT](https://huggingface.co/hachure-ai/Lattice-MT) | [v1-mt](https://modelscope.cn/models/hachure-ai/Lattice/tree/master/v1-mt) | `lattice-mt.pt` for joint prediction |
+
+All five checkpoints are licensed for noncommercial use under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

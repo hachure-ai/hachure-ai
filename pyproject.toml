@@ -20,6 +20,7 @@ dependencies = [
 Homepage = "https://hachure.ai/"
 Repository = "https://github.com/hachure-ai/hachure-ai"
 Documentation = "https://hachure-lattice.readthedocs.io/"
+ModelScope = "https://modelscope.cn/models/hachure-ai/Lattice"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/hachure_ai"]
